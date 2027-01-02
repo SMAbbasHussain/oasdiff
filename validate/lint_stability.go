@@ -5,8 +5,8 @@ import (
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/go-openapi/jsonpointer"
-	"github.com/oasdiff/oasdiff/checker"
 	"github.com/oasdiff/oasdiff/formatters"
+	"github.com/oasdiff/oasdiff/internal/fingerprint"
 	"github.com/oasdiff/oasdiff/internal/stability"
 )
 
@@ -30,7 +30,7 @@ func lintStabilityLevels(spec *openapi3.T, source string) formatters.Findings {
 		if loc := fieldLoc(origin, stability.Extension); loc != nil {
 			f.Source.Line, f.Source.Column = loc.Line, loc.Column
 		}
-		f.Fingerprint = checker.ComputeFingerprint(f.Id, "", section, []any{stability.Value(err)})
+		f.Fingerprint = fingerprint.Of(f.Id, "", section, []any{stability.Value(err)})
 		findings = append(findings, f)
 	}
 	operations := func(prefix string, paths map[string]*openapi3.PathItem) {
