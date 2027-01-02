@@ -111,7 +111,7 @@ func newTypeFormatMismatchFinding(s *openapi3.Schema, section, owner, source str
 	line, column := schemaFieldLocation(s, "format")
 	f := formatters.Finding{
 		Id: TypeFormatMismatchID,
-		Text: fmt.Sprintf("format %q is defined for type %q, not %q, so it is ignored",
+		Text: fmt.Sprintf("format `%s` is defined for type `%s`, not `%s`, so it is ignored",
 			s.Format, owner, declared),
 		Level:   RuleLevel(TypeFormatMismatchID),
 		Section: section,
